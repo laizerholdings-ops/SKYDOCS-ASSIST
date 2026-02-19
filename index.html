@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyDocs Assist Services | 🇿🇦 Premium Business Compliance & Documentation</title>
+    <meta name="description" content="Expert CIPC and SARS compliance services. High-end registration packages, CSD, CIDB, NHBRC, and professional tender document assistance.">
+    
+    <!-- Professional Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2225%22 fill=%22%23003366%22/><text y=%221.15em%22 x=%2250%%22 font-family=%22Poppins, sans-serif%22 font-weight=%22900%22 font-size=%2255%22 text-anchor=%22middle%22 fill=%22white%22>SD</text></svg>">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            500: '#C5A46D', 
+                            900: '#003366', 
+                        },
+                        night: {
+                            DEFAULT: '#020617', 
+                            card: '#0a0f1d',
+                            border: '#1e293b',
+                            accent: '#ffffff'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            transition: background-color 0.4s ease, color 0.4s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body:not(.dark) { background-color: #ffffff; color: #003366; }
+        .dark body { background-color: #020617; color: #f8fafc; }
+
+        @keyframes text-glow {
+            0%, 100% { filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.1)); }
+            50% { filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.3)); }
+        }
+        .dark .animate-text-glow { animation: text-glow 4s ease-in-out infinite; }
+
+        @keyframes pulse-night {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.2); }
+            70% { transform: scale(1.03); box-shadow: 0 0 0 12px rgba(255, 255, 255, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+        }
+        .dark .whatsapp-pulse { animation: pulse-night 2s infinite; background-color: #ffffff; color: #020617; }
+        
+        @keyframes pulse-sky {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        body:not(.dark) .whatsapp-pulse { animation: pulse-sky 2s infinite; background-color: #25D366; color: white; }
+
+        .text-shimmer {
+            background-size: 200% auto;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textShimmer 4s linear infinite;
+        }
+        .dark .text-shimmer { background-image: linear-gradient(to right, #334155 20%, #ffffff 40%, #ffffff 60%, #334155 80%); }
+        body:not(.dark) .text-shimmer { background-image: linear-gradient(to right, #C5A46D 20%, #003366 40%, #003366 60%, #C5A46D 80%); }
+        @keyframes textShimmer { to { background-position: 200% center; } }
+
+        .glass-card { backdrop-filter: blur(12px); transition: all 0.3s ease; }
+        body:not(.dark) .glass-card { background: rgba(0, 51, 102, 0.03); border: 1px solid rgba(0, 51, 102, 0.08); }
+        .dark .glass-card { background: rgba(10, 15, 29, 0.98); border: 1px solid rgba(255, 255, 255, 0.04); }
+        
+        .reveal { opacity: 0; transform: translateY(20px); transition: all 0.7s cubic-bezier(0.17, 0.55, 0.55, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        .video-bg-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; overflow: hidden; }
+        .video-bg-container video { min-width: 100%; min-height: 100%; width: auto; height: auto; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); object-fit: cover; }
+        .video-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; transition: background 0.4s ease; }
+        body:not(.dark) .video-overlay { background: linear-gradient(to bottom, #ffffff, rgba(255, 255, 255, 0.9), #ffffff); }
+        .dark .video-overlay { background: linear-gradient(to bottom, #020617, rgba(2, 6, 23, 0.98), #020617); }
+
+        #preloader { position: fixed; inset: 0; z-index: 9999; background: #ffffff; display: flex; align-items: center; justify-content: center; transition: 0.5s; }
+        .dark #preloader { background: #020617; }
+        #preloader.loaded { opacity: 0; visibility: hidden; }
+
+        .project-table th { padding: 1.5rem 1rem; text-align: left; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.75rem; }
+        .project-table td { padding: 1.25rem 1rem; border-top: 1px solid rgba(0,0,0,0.05); }
+        .dark .project-table td { border-top: 1px solid rgba(255,255,255,0.05); }
+
+        .scroll-hide::-webkit-scrollbar { display: none; }
+
+        /* FAQ Transition */
+        .faq-answer { transition: max-height 0.3s ease-out, opacity 0.3s ease-out; max-height: 0; opacity: 0; overflow: hidden; }
+        .faq-item.active .faq-answer { max-height: 500px; opacity: 1; margin-top: 1rem; }
+        .faq-item.active .faq-icon { transform: rotate(180deg); }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="relative w-20 h-20 flex flex-col items-center justify-center">
+            <div class="absolute inset-0 border-4 border-brand-900/5 dark:border-white/5 rounded-full"></div>
+            <div class="absolute inset-0 border-4 border-t-brand-500 dark:border-t-white rounded-full animate-spin"></div>
+            <span class="mt-28 text-[9px] text-brand-900 dark:text-white uppercase tracking-[0.4em] font-black text-center">SKYDOCS</span>
+        </div>
+    </div>
+
+    <!-- Background Layer -->
+    <div class="video-bg-container">
+        <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&q=80&w=2070">
+            <source src="background.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 py-2 sm:py-4 transition-all duration-700 top-2 sm:top-4">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6">
+            <div class="flex justify-between items-center px-4 sm:px-6 py-3 sm:py-4 rounded-2xl sm:rounded-3xl shadow-2xl border border-brand-900/10 dark:border-white/5 backdrop-blur-xl bg-white/95 dark:bg-night/95">
+                <div class="flex items-center space-x-3 group cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                    <img src="logo.png" alt="SkyDocs" class="w-10 h-10 sm:w-14 sm:h-14 object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="hidden w-10 h-10 bg-brand-900 rounded-lg items-center justify-center text-white font-black text-xs uppercase">SD</div>
+                    <div class="flex flex-col">
+                        <span class="font-black text-sm sm:text-xl tracking-tighter uppercase leading-none text-brand-900 dark:text-white">SKYDOCS <span class="text-brand-500 dark:text-white">ASSIST</span></span>
+                        <span class="text-[7px] sm:text-[9px] font-bold tracking-[0.3em] uppercase opacity-70 text-brand-900 dark:text-white">Compliance & Projects</span>
+                    </div>
+                </div>
+
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="#home" class="text-[11px] font-black uppercase tracking-widest hover:text-brand-500 transition-colors text-brand-900 dark:text-white">Home</a>
+                    <a href="#about" class="text-[11px] font-black uppercase tracking-widest hover:text-brand-500 transition-colors text-brand-900 dark:text-white">About Us</a>
+                    <a href="#services" class="text-[11px] font-black uppercase tracking-widest hover:text-brand-500 transition-colors text-brand-900 dark:text-white">Services</a>
+                    <a href="#contact" class="text-[11px] font-black uppercase tracking-widest hover:text-brand-500 transition-colors text-brand-900 dark:text-white">Contact</a>
+                    
+                    <button id="theme-toggle" class="p-3 rounded-2xl glass-card border-none hover:bg-brand-500/20 dark:hover:bg-white/10 transition-all">
+                        <i data-lucide="sun" class="hidden dark:block text-white w-5 h-5"></i>
+                        <i data-lucide="moon" class="block dark:hidden text-brand-900 w-5 h-5"></i>
+                    </button>
+                    
+                    <a href="tel:0723928410" class="px-7 py-4 bg-brand-900 dark:bg-white dark:text-night text-white rounded-2xl font-bold shadow-lg uppercase text-[11px] tracking-widest">072 392 8410</a>
+                </div>
+
+                <div class="lg:hidden flex items-center space-x-2">
+                    <button id="theme-toggle-mobile" class="p-2 rounded-xl glass-card border-none">
+                        <i data-lucide="sun" class="hidden dark:block text-white w-5 h-5"></i>
+                        <i data-lucide="moon" class="block dark:hidden text-brand-900 w-5 h-5"></i>
+                    </button>
+                    <button id="menu-toggle" class="text-brand-900 dark:text-white p-2">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="mobile-menu" class="hidden absolute top-20 left-3 right-3 bg-white dark:bg-night border border-brand-900/10 dark:border-white/5 rounded-2xl p-6 shadow-2xl lg:hidden text-center">
+            <div class="flex flex-col space-y-6">
+                <a href="#home" class="mobile-link text-sm font-black uppercase tracking-widest text-brand-900 dark:text-white">Home</a>
+                <a href="#about" class="mobile-link text-sm font-black uppercase tracking-widest text-brand-900 dark:text-white">About Us</a>
+                <a href="#services" class="mobile-link text-sm font-black uppercase tracking-widest text-brand-900 dark:text-white">Services</a>
+                <a href="#contact" class="mobile-link text-sm font-black uppercase tracking-widest text-brand-900 dark:text-white">Contact</a>
+                <a href="tel:0723928410" class="bg-brand-900 dark:bg-white dark:text-night text-white py-4 rounded-xl font-black uppercase text-xs tracking-widest">Call Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="home" class="min-h-[85vh] flex items-center pt-20 pb-10 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6 text-center lg:text-left reveal">
+                <div class="inline-flex items-center gap-2 px-4 py-2 bg-brand-500/10 dark:bg-white/5 border border-brand-500/20 dark:border-white/10 rounded-full">
+                    <span class="w-2 h-2 bg-brand-500 dark:bg-white rounded-full animate-pulse"></span>
+                    <span class="text-brand-500 dark:text-white text-[9px] sm:text-[10px] font-black uppercase tracking-[0.3em]">🇿🇦 Excellence In SA Compliance</span>
+                </div>
+                <h1 class="text-4xl sm:text-6xl lg:text-8xl font-black leading-[1] tracking-tighter uppercase">
+                    Insightful <br />
+                    <span class="text-shimmer animate-text-glow">Consultation.</span> <br />
+                    Meticulous Design.
+                </h1>
+                <p class="text-sm sm:text-lg max-w-xl mx-auto lg:mx-0 font-medium leading-relaxed opacity-80">
+                    SkyDocs Assist Services: Empowering Gauteng's entrepreneurs through precise document handling, creative branding, and expert SARS/CIPC consultation.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4 pt-4">
+                    <a href="#services" class="px-10 py-5 bg-brand-900 dark:bg-white dark:text-night text-white font-black rounded-2xl shadow-2xl hover:scale-105 transition-all flex items-center justify-center uppercase tracking-widest text-xs">
+                        Registration Bundles <i data-lucide="layout-grid" class="ml-3 w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="hidden lg:block relative reveal" style="transition-delay: 200ms;">
+                <div class="relative z-10 rounded-[3rem] overflow-hidden shadow-2xl border border-brand-900/10 dark:border-white/5 aspect-square group bg-white/40 dark:bg-night/95 backdrop-blur-sm p-16">
+                     <div class="h-full w-full border-2 border-dashed border-brand-900/20 dark:border-white/20 rounded-[3rem] flex items-center justify-center">
+                         <i data-lucide="shield-check" class="w-48 h-48 text-brand-900/10 dark:text-white/10 animate-pulse"></i>
+                     </div>
+                </div>
+                <div class="absolute -top-10 -right-10 w-80 h-80 bg-brand-500/10 blur-[100px] rounded-full"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us (Description Page) -->
+    <section id="about" class="py-20 sm:py-32 relative reveal dark:bg-night border-y border-brand-900/5 dark:border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="space-y-8">
+                    <div class="space-y-4">
+                        <h2 class="text-brand-500 dark:text-white font-black uppercase tracking-[0.4em] text-[10px]">Company Description</h2>
+                        <h3 class="text-3xl sm:text-5xl font-black uppercase tracking-tighter leading-none">Your Strategic Partner <br />In Business Growth.</h3>
+                        <div class="w-24 h-2 bg-brand-500 dark:bg-white rounded-full opacity-50"></div>
+                    </div>
+                    <div class="space-y-6 opacity-80 font-medium leading-relaxed text-sm sm:text-base">
+                        <p><strong>SkyDocs Assist Services</strong> is a 100% Black-owned consulting firm dedicated to simplifying the complexities of South African business compliance. We understand that for many entrepreneurs, the barrier to growth isn't a lack of vision, but the overwhelming volume of regulatory documentation.</p>
+                        
+                        <p>We provide a single point of accountability for all your business needs. Whether you are starting a new venture and require a <strong>CIPC Registration</strong>, or an established firm needing <strong>NHBRC</strong> and <strong>CIDB</strong> for large-scale construction tenders, our team handles the meticulously detailed work so you don't have to.</p>
+
+                        <p>By integrating <strong>Professional Consultation</strong> with <strong>Creative Graphic Design</strong>, we ensure your company profile and documentation reflect a standard of excellence that commands respect in every boardroom and government office.</p>
+
+                        <div class="grid grid-cols-2 gap-6 pt-4">
+                            <div class="glass-card p-6 rounded-3xl">
+                                <h4 class="font-black text-[10px] uppercase tracking-widest text-brand-500 mb-2">Our Values</h4>
+                                <p class="text-[12px] opacity-70">Integrity, Precision, and Speed. We treat every client's business as if it were our own legacy.</p>
+                            </div>
+                            <div class="glass-card p-6 rounded-3xl">
+                                <h4 class="font-black text-[10px] uppercase tracking-widest text-brand-500 mb-2">Our Impact</h4>
+                                <p class="text-[12px] opacity-70">Empowering Gauteng SMEs to compete fairly for provincial and national contracts.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="aspect-[4/5] glass-card rounded-[4rem] overflow-hidden p-8 sm:p-12 border border-brand-900/10 dark:border-white/5">
+                        <div class="h-full w-full bg-brand-900 dark:bg-white/5 rounded-[3rem] flex flex-col justify-center p-8 space-y-8">
+                            <div class="space-y-2">
+                                <h5 class="text-brand-500 font-black text-4xl uppercase tracking-tighter">500+</h5>
+                                <p class="text-white dark:text-white/60 text-xs font-bold uppercase tracking-widest leading-none">Successful Registrations</p>
+                            </div>
+                            <div class="space-y-2">
+                                <h5 class="text-brand-500 font-black text-4xl uppercase tracking-tighter">100%</h5>
+                                <p class="text-white dark:text-white/60 text-xs font-bold uppercase tracking-widest leading-none">Black Female Support</p>
+                            </div>
+                            <div class="space-y-2">
+                                <h5 class="text-brand-500 font-black text-4xl uppercase tracking-tighter">Turnkey</h5>
+                                <p class="text-white dark:text-white/60 text-xs font-bold uppercase tracking-widest leading-none">Compliance Solutions</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services (Registration Packages) -->
+    <section id="services" class="py-20 sm:py-32 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center space-y-4 mb-16 sm:mb-24 reveal">
+                <h2 class="text-brand-500 dark:text-white font-black uppercase tracking-[0.4em] text-[10px]">Fixed Price Bundles</h2>
+                <h3 class="text-3xl sm:text-5xl font-black uppercase tracking-tighter">Registration Packages</h3>
+                <div class="w-24 h-2 bg-brand-500 dark:bg-white mx-auto rounded-full mt-4 opacity-50"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 items-stretch">
+                <!-- R 575.00 -->
+                <div class="glass-card p-8 rounded-3xl flex flex-col reveal border-t-2 border-t-brand-900 dark:border-t-white">
+                    <div class="bg-brand-900/5 dark:bg-white/5 p-4 rounded-2xl mb-6 text-center">
+                        <span class="text-[10px] font-black uppercase tracking-widest opacity-50">Bronze Tier</span>
+                        <h4 class="font-black text-2xl text-brand-900 dark:text-white">R 575.00</h4>
+                    </div>
+                    <ul class="text-[10px] font-bold uppercase tracking-wide space-y-4 opacity-80 flex-grow">
+                        <li class="flex gap-2"><span>1.</span> Company Registration</li>
+                        <li class="flex gap-2"><span>2.</span> SARS Registration</li>
+                        <li class="flex gap-2"><span>3.</span> Business Banking Account</li>
+                    </ul>
+                </div>
+
+                <!-- R 750.00 -->
+                <div class="glass-card p-8 rounded-3xl flex flex-col reveal border-t-2 border-t-brand-900 dark:border-t-white" style="transition-delay: 100ms;">
+                    <div class="bg-brand-900/5 dark:bg-white/5 p-4 rounded-2xl mb-6 text-center">
+                        <span class="text-[10px] font-black uppercase tracking-widest opacity-50">Silver Tier</span>
+                        <h4 class="font-black text-2xl text-brand-900 dark:text-white">R 750.00</h4>
+                    </div>
+                    <ul class="text-[10px] font-bold uppercase tracking-wide space-y-4 opacity-80 flex-grow">
+                        <li class="flex gap-2"><span>1.</span> Company Registration</li>
+                        <li class="flex gap-2"><span>2.</span> SARS Registration</li>
+                        <li class="flex gap-2"><span>3.</span> B-BBEE Certificate</li>
+                        <li class="flex gap-2"><span>4.</span> Business Banking Account</li>
+                        <li class="flex gap-2 text-brand-500 font-black"><span>5.</span> FREE Company Logo</li>
+                    </ul>
+                </div>
+
+                <!-- R 1000.00 -->
+                <div class="glass-card p-8 rounded-3xl flex flex-col reveal border-t-4 border-t-brand-500 shadow-xl" style="transition-delay: 200ms;">
+                    <div class="bg-brand-500/10 p-4 rounded-2xl mb-6 text-center">
+                        <span class="text-[10px] font-black uppercase tracking-widest text-brand-500">Most Popular</span>
+                        <h4 class="font-black text-2xl text-brand-900 dark:text-white">R 1000.00</h4>
+                    </div>
+                    <ul class="text-[10px] font-bold uppercase tracking-wide space-y-4 opacity-80 flex-grow">
+                        <li class="flex gap-2"><span>1.</span> Company Registration</li>
+                        <li class="flex gap-2"><span>2.</span> SARS Registration</li>
+                        <li class="flex gap-2"><span>3.</span> B-BBEE Certificate</li>
+                        <li class="flex gap-2"><span>4.</span> Share Certificate</li>
+                        <li class="flex gap-2"><span>5.</span> CSD Report</li>
+                        <li class="flex gap-2"><span>6.</span> Business Banking Account</li>
+                        <li class="flex gap-2 text-brand-500 font-black"><span>7.</span> FREE Company Logo</li>
+                    </ul>
+                </div>
+
+                <!-- R 1500.00 -->
+                <div class="glass-card p-8 rounded-3xl flex flex-col reveal border-t-2 border-t-brand-900 dark:border-t-white" style="transition-delay: 300ms;">
+                    <div class="bg-brand-900/5 dark:bg-white/5 p-4 rounded-2xl mb-6 text-center">
+                        <span class="text-[10px] font-black uppercase tracking-widest opacity-50">Professional Tier</span>
+                        <h4 class="font-black text-2xl text-brand-900 dark:text-white">R 1500.00</h4>
+                    </div>
+                    <ul class="text-[10px] font-bold uppercase tracking-wide space-y-4 opacity-80 flex-grow">
+                        <li class="flex gap-2"><span>1.</span> Company Registration</li>
+                        <li class="flex gap-2"><span>2.</span> SARS Registration</li>
+                        <li class="flex gap-2"><span>3.</span> B-BBEE Certificate</li>
+                        <li class="flex gap-2"><span>4.</span> Share Certificate</li>
+                        <li class="flex gap-2"><span>5.</span> CSD Report</li>
+                        <li class="flex gap-2"><span>6.</span> Letter of Good Standing (COIDA)</li>
+                        <li class="flex gap-2"><span>7.</span> Business Banking Account</li>
+                        <li class="flex gap-2 text-brand-500 font-black"><span>8.</span> FREE Company Logo</li>
+                    </ul>
+                </div>
+
+                <!-- R 1950.00 -->
+                <div class="glass-card p-8 rounded-3xl flex flex-col reveal border-t-2 border-t-brand-900 dark:border-t-white" style="transition-delay: 400ms;">
+                    <div class="bg-brand-900/5 dark:bg-white/5 p-4 rounded-2xl mb-6 text-center">
+                        <span class="text-[10px] font-black uppercase tracking-widest opacity-50">Elite Tier</span>
+                        <h4 class="font-black text-2xl text-brand-900 dark:text-white">R 1950.00</h4>
+                    </div>
+                    <ul class="text-[10px] font-bold uppercase tracking-wide space-y-4 opacity-80 flex-grow">
+                        <li class="flex gap-2"><span>1.</span> Company Registration</li>
+                        <li class="flex gap-2"><span>2.</span> SARS Registration</li>
+                        <li class="flex gap-2"><span>3.</span> B-BBEE Certificate</li>
+                        <li class="flex gap-2"><span>4.</span> Share Certificate</li>
+                        <li class="flex gap-2"><span>5.</span> CSD Report</li>
+                        <li class="flex gap-2"><span>6.</span> Letter of Good Standing (COIDA)</li>
+                        <li class="flex gap-2 text-brand-500 font-black"><span>7.</span> CIDB Registration</li>
+                        <li class="flex gap-2"><span>8.</span> Business Banking Account</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offered Services Registry (Table) -->
+    <section class="py-20 sm:py-32 relative reveal bg-brand-900/5 dark:bg-night border-y border-brand-900/5 dark:border-white/5">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="text-center space-y-4 mb-16">
+                <h2 class="text-brand-500 dark:text-white font-black uppercase tracking-[0.4em] text-[10px]">Service Catalog</h2>
+                <h3 class="text-3xl sm:text-5xl font-black uppercase tracking-tighter leading-none">Individual Price List</h3>
+                <div class="w-24 h-2 bg-brand-500 dark:bg-white mx-auto rounded-full mt-4 opacity-50"></div>
+            </div>
+            
+            <div class="glass-card rounded-[3rem] overflow-hidden shadow-2xl">
+                <div class="overflow-x-auto scroll-hide">
+                    <table class="project-table min-w-[700px] w-full">
+                        <thead class="bg-brand-900 dark:bg-white text-white dark:text-night">
+                            <tr><th>Professional Service</th><th class="text-right">Investment (ZAR)</th></tr>
+                        </thead>
+                        <tbody class="text-[11px] sm:text-xs font-bold uppercase tracking-wider">
+                            <tr class="hover:bg-brand-500/5 transition-colors"><td>Company Registration</td><td class="text-right text-brand-500">R 575.00</td></tr>
+                            <tr class="hover:bg-brand-500/5 transition-colors"><td>B-BBEE Certificate</td><td class="text-right text-brand-500">R 150.00</td></tr>
+                            <tr class="hover:bg-brand-500/5 transition-colors"><td>Company Address Changes</td><td class="text-right text-brand-500">R 250.00</td></tr>
+                            <tr class="hover:bg-brand-500/5 transition-colors"><td>Company Name Changes</td><td class="text-right text-brand-500">R 250.00</td></tr>
+                            <tr class="hover:bg-brand-500/5 transition-colors"><td>Company Director Changes</td><td class="text-right text-brand-500">R 250.00</td></tr>
+                            <tr class="hover:bg-brand-500/5 transition-colors"><td>CIPC Annual Returns</td><td class="text-right text-brand-500">R 250.00</td></tr>
+                            <tr class="hover:bg-brand-500/5 transition-colors"><td>Company Re-Instatement</td><td class="text-right text-brand-500">R 550.00</td></tr>
+                            <tr class="hover:bg-brand-500/5 transition-colors"><td>Beneficial Ownership</td><td class="text-right text-brand-500">R 250.00</td></tr>
+                            <tr class="hover:bg-brand-500/5 transition-colors"><td>Share Certificate</td><td class="text-right text-brand-500">R 150.00</td></tr>
+                            <tr class="hover:bg-brand-500/5 transition-colors"><td>Letter of Good Standing (COIDA)</td><td class="text-right text-brand-500">R 450.00</td></tr>
+                            <tr class="hover:bg-brand-500/5 transition-colors"><td>CIDB (Grade 1)</td><td class="text-right text-brand-500">R 550.00</td></tr>
+                            <tr class="hover:bg-brand-500/5 transition-colors"><td>CIDB Renewal</td><td class="text-right text-brand-500">R 450.00</td></tr>
+                            <tr class="hover:bg-brand-500/5 transition-colors"><td>NHBRC Registration</td><td class="text-right text-brand-500">R 1 800.00</td></tr>
+                            <tr class="hover:bg-brand-500/5 transition-colors"><td>CSD Registration Report</td><td class="text-right text-brand-500">R 250.00</td></tr>
+                            <tr class="hover:bg-brand-500/5 transition-colors"><td>Tax Registration</td><td class="text-right text-brand-500">R 150.00</td></tr>
+                            <tr class="hover:bg-brand-500/5 transition-colors"><td>Company Tax Pin</td><td class="text-right text-brand-500">R 200.00</td></tr>
+                            <tr class="hover:bg-brand-500/5 transition-colors"><td>VAT Registration</td><td class="text-right text-brand-500">R 1 550.00</td></tr>
+                            <tr class="hover:bg-brand-500/5 transition-colors"><td>Income Tax Return</td><td class="text-right text-brand-500">R 400.00</td></tr>
+                            <tr class="hover:bg-brand-500/5 transition-colors"><td>Company Profile</td><td class="text-right text-brand-500">R 450.00</td></tr>
+                            <tr class="hover:bg-brand-500/5 transition-colors"><td>Company Letterhead</td><td class="text-right text-brand-500">R 150.00</td></tr>
+                            <tr class="hover:bg-brand-500/5 transition-colors"><td>Invoice & Delivery Note Template</td><td class="text-right text-brand-500">R 150.00</td></tr>
+                            <tr class="hover:bg-brand-500/5 transition-colors"><td>Logo Design</td><td class="text-right text-brand-500">R 150.00</td></tr>
+                            <tr class="hover:bg-brand-500/5 transition-colors"><td>Tender Document Compiling (RFQ/BOQ)</td><td class="text-right text-brand-500">R 600 - R 3000</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- South African Testimonials -->
+    <section id="testimonials" class="py-20 sm:py-32 relative reveal bg-white dark:bg-night">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center space-y-4 mb-16">
+                <h2 class="text-brand-500 dark:text-white font-black uppercase tracking-[0.4em] text-[10px]">Client Feedback</h2>
+                <h3 class="text-3xl sm:text-5xl font-black uppercase tracking-tighter">South African Success Stories</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass-card p-10 rounded-[3rem] text-center border-b-4 border-brand-500">
+                    <p class="text-sm italic opacity-70 mb-6">"SkyDocs handled my CIDB registration and SARS tax clearance pin within 48 hours. Meticulous and fast service!"</p>
+                    <h5 class="font-black text-sm uppercase tracking-widest">Aluwani N.</h5>
+                    <p class="text-[9px] font-bold opacity-40 uppercase tracking-widest">Pretoria, Civil Contractor</p>
+                </div>
+                <div class="glass-card p-10 rounded-[3rem] text-center border-b-4 border-brand-500 shadow-2xl">
+                    <p class="text-sm italic opacity-70 mb-6">"The R1950 Elite package got my new property development firm ready for NHBRC and COIDA in one go. Highly professional team."</p>
+                    <h5 class="font-black text-sm uppercase tracking-widest">Khanyisile M.</h5>
+                    <p class="text-[9px] font-bold opacity-40 uppercase tracking-widest">Johannesburg, Property Dev</p>
+                </div>
+                <div class="glass-card p-10 rounded-[3rem] text-center border-b-4 border-brand-500">
+                    <p class="text-sm italic opacity-70 mb-6">"Finally found a consultant who knows how to compile a tender RFQ properly. We won our first major project thanks to SkyDocs."</p>
+                    <h5 class="font-black text-sm uppercase tracking-widest">Sello T.</h5>
+                    <p class="text-[9px] font-bold opacity-40 uppercase tracking-widest">Vosloorus, Logistics SME</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20 sm:py-32 relative reveal dark:bg-night">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="text-center space-y-4 mb-16">
+                <h2 class="text-brand-500 dark:text-white font-black uppercase tracking-[0.4em] text-[10px]">Client Assistance</h2>
+                <h3 class="text-3xl sm:text-5xl font-black uppercase tracking-tighter">Frequently Asked Questions</h3>
+                <div class="w-24 h-2 bg-brand-500 dark:bg-white mx-auto rounded-full mt-4 opacity-50"></div>
+            </div>
+
+            <div class="space-y-4">
+                <div class="faq-item glass-card p-6 sm:p-8 rounded-[2rem] cursor-pointer group hover:bg-brand-500/5 transition-all">
+                    <div class="flex justify-between items-center" onclick="toggleFaq(this)">
+                        <h4 class="font-black text-sm sm:text-lg uppercase tracking-tighter">What documents are needed for CIPC registration?</h4>
+                        <i data-lucide="chevron-down" class="faq-icon w-6 h-6 transition-transform"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="text-xs sm:text-sm opacity-70 leading-relaxed font-medium">To register a new (Pty) Ltd, we typically require a clear copy of your SA ID or Passport, your residential address, and three proposed names for your company. Our packages include the name reservation fee and MOI incorporation.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item glass-card p-6 sm:p-8 rounded-[2rem] cursor-pointer group hover:bg-brand-500/5 transition-all">
+                    <div class="flex justify-between items-center" onclick="toggleFaq(this)">
+                        <h4 class="font-black text-sm sm:text-lg uppercase tracking-tighter">Why is the COIDA Letter of Good Standing important?</h4>
+                        <i data-lucide="chevron-down" class="faq-icon w-6 h-6 transition-transform"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="text-xs sm:text-sm opacity-70 leading-relaxed font-medium">The Letter of Good Standing proves your business is registered with the Compensation Fund and that you are insured against workplace injuries. It is a mandatory requirement for almost every construction or government tender in South Africa.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item glass-card p-6 sm:p-8 rounded-[2rem] cursor-pointer group hover:bg-brand-500/5 transition-all">
+                    <div class="flex justify-between items-center" onclick="toggleFaq(this)">
+                        <h4 class="font-black text-sm sm:text-lg uppercase tracking-tighter">What does Tender Compiling include?</h4>
+                        <i data-lucide="chevron-down" class="faq-icon w-6 h-6 transition-transform"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="text-xs sm:text-sm opacity-70 leading-relaxed font-medium">Tender compiling (RFQ/BOQ) involves organizing your technical documents, ensuring compliance with the scope of work, and professional formatting of your bid. Pricing ranges from R600 to R3000 depending on the complexity of the tender document.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-20 sm:py-32 relative reveal dark:bg-night">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+            <div class="space-y-12 text-center lg:text-left">
+                <h3 class="text-5xl sm:text-7xl lg:text-9xl font-black tracking-tighter uppercase leading-[0.9]">Start Your <br /><span class="text-shimmer animate-text-glow text-3xl sm:text-7xl lg:text-8xl">Business </span> <br />Legacy.</h3>
+                
+                <div class="space-y-8">
+                    <div class="flex items-center space-x-6 group cursor-pointer justify-center lg:justify-start" onclick="location.href='tel:0723928410'">
+                        <div class="w-16 h-16 glass-card rounded-2xl flex items-center justify-center text-brand-900 dark:text-white group-hover:bg-brand-900 dark:group-hover:bg-white dark:group-hover:text-night transition-all shadow-xl">
+                            <i data-lucide="phone" class="w-6 h-6"></i>
+                        </div>
+                        <div class="text-left">
+                            <p class="text-[10px] font-black uppercase opacity-60">Consultation Hotline</p>
+                            <p class="text-2xl font-black leading-none">072 392 8410</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-6 group cursor-pointer justify-center lg:justify-start" onclick="location.href='mailto:skydocs.assist@gmail.com'">
+                        <div class="w-16 h-16 glass-card rounded-2xl flex items-center justify-center text-brand-900 dark:text-white group-hover:bg-brand-900 dark:group-hover:bg-white dark:group-hover:text-night transition-all shadow-xl">
+                            <i data-lucide="mail" class="w-6 h-6"></i>
+                        </div>
+                        <div class="text-left">
+                            <p class="text-[10px] font-black uppercase opacity-60">Official Email</p>
+                            <p class="text-lg sm:text-xl font-black leading-none">skydocs.assist@gmail.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card p-10 sm:p-16 rounded-[3.5rem] shadow-2xl">
+                <form action="https://formspree.io/f/mgvleedr" method="POST" class="space-y-6">
+                    <h4 class="text-2xl font-black uppercase tracking-tighter text-center sm:text-left">Inquiry Submission</h4>
+                    <p class="text-[10px] uppercase font-bold tracking-widest opacity-50 mb-4 text-center sm:text-left">Professional Site Assessment or Consultation</p>
+                    <input type="text" name="name" placeholder="Full Name / Company" class="w-full glass-card bg-transparent rounded-2xl p-5 text-sm outline-none focus:ring-2 focus:ring-brand-500 placeholder-brand-900/40 dark:placeholder-white/20" required />
+                    <input type="email" name="email" placeholder="Email Address" class="w-full glass-card bg-transparent rounded-2xl p-5 text-sm outline-none focus:ring-2 focus:ring-brand-500 placeholder-brand-900/40 dark:placeholder-white/20" required />
+                    <textarea name="message" placeholder="Describe the service or bundle you require..." class="w-full glass-card bg-transparent rounded-2xl p-5 text-sm outline-none focus:ring-2 focus:ring-brand-500 h-32 placeholder-brand-900/40 dark:placeholder-white/20"></textarea>
+                    <button type="submit" class="w-full bg-brand-900 dark:bg-white dark:text-night text-white font-black py-6 rounded-3xl shadow-2xl hover:brightness-110 transition-all uppercase tracking-[0.3em] text-[11px]">Submit Request</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-20 bg-brand-900 dark:bg-black border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center">
+            <div class="flex flex-col items-center gap-6 mb-10">
+                <div class="w-20 h-20 bg-white dark:bg-night rounded-2xl flex items-center justify-center text-brand-900 dark:text-white font-black shadow-lg text-2xl uppercase">SD</div>
+                <h4 class="text-2xl font-black tracking-tighter uppercase text-white leading-none">SKYDOCS ASSIST</h4>
+            </div>
+            <p class="text-[11px] text-white font-bold tracking-widest opacity-50 uppercase mb-5">CIPC Registration • SARS Compliance • CIDB • NHBRC</p>
+            <p class="text-[11px] text-white font-medium opacity-30 tracking-[0.2em]">INSIGHTFUL CONSULTATION SINCE 2020</p>
+            <p class="text-[11px] text-white font-medium opacity-20 mt-4">© 2025 SKYDOCS ASSIST SERVICES. SOUTH AFRICA. 🇿🇦</p>
+        </div>
+    </footer>
+
+    <!-- WA Pulse -->
+    <a href="https://wa.me/27723928410" target="_blank" class="fixed bottom-6 right-6 sm:bottom-10 sm:right-10 z-[100] w-16 h-16 sm:w-20 sm:h-20 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-all whatsapp-pulse">
+        <svg viewBox="0 0 24 24" class="w-10 h-10 sm:w-12" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.72.937 3.659 1.43 5.623 1.43h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+        </svg>
+    </a>
+
+    <script>
+        lucide.createIcons();
+        window.onload = () => {
+            const pre = document.getElementById('preloader');
+            if (pre) pre.classList.add('loaded');
+        };
+
+        const toggleTheme = () => {
+            document.documentElement.classList.toggle('dark');
+            lucide.createIcons();
+        };
+        document.getElementById('theme-toggle').onclick = toggleTheme;
+        document.getElementById('theme-toggle-mobile').onclick = toggleTheme;
+
+        const menuBtn = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.onclick = (e) => {
+            e.stopPropagation();
+            mobileMenu.classList.toggle('hidden');
+        };
+        document.querySelectorAll('.mobile-link').forEach(l => {
+            l.onclick = () => mobileMenu.classList.add('hidden');
+        });
+
+        function toggleFaq(el) {
+            const item = el.parentElement;
+            const isActive = item.classList.contains('active');
+            document.querySelectorAll('.faq-item').forEach(faq => faq.classList.remove('active'));
+            if (!isActive) item.classList.add('active');
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
